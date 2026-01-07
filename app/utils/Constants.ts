@@ -1,0 +1,1 @@
+export const ASYNC_STORAGE_KEY = "3N3ND33"

@@ -1,0 +1,87 @@
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { Image, StyleSheet, Text, View } from "react-native";
+import Animated, { useSharedValue, withSpring } from "react-native-reanimated";
+import {
+  heightPercentageToDP as hp
+} from "react-native-responsive-screen";
+
+export default function Index() {
+
+  const router = useRouter()
+    const ring1padding = useSharedValue(0);
+  const ring2padding = useSharedValue(0);
+
+   useEffect(() => {
+    ring1padding.value = 0;
+    ring2padding.value = 0;
+    setTimeout(
+      () => (ring1padding.value = withSpring(ring1padding.value + hp(5))),
+      100
+    );
+    setTimeout(
+      () => (ring2padding.value = withSpring(ring2padding.value + hp(5.5))),
+      300
+    );
+
+    setTimeout(() => router.navigate("/screens/HomeScreen") , 2500);
+  }, []);
+
+  return (
+    <View style={styles.container}>
+     
+      <Animated.View
+        style={[styles.ring, { padding: ring2padding }]}
+      >
+        <Animated.View
+          style={[styles.ring, { padding: ring1padding }]}
+        >
+          <Image
+            source={{uri:'https://cdn.pixabay.com/photo/2024/08/29/02/47/italian-9005494_1280.png'}}
+            style={styles.logo}
+          />
+        </Animated.View>
+      </Animated.View>
+
+      {/* title and punchline */}
+      <View style={styles.textContainer}>
+        <Text style={styles.title}>Foodie</Text>
+        <Text style={styles.subtitle}>your food recipe app</Text>
+      </View>
+    </View>
+  );
+}
+
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#FBBF24", // amber-500
+  },
+  ring: {
+    backgroundColor: "rgba(255, 255, 255, 0.2)", // white/20
+    borderRadius: 9999, // full rounded
+  },
+  logo: {
+    width: hp(20),
+    height: hp(20),
+  },
+  textContainer: {
+    alignItems: "center",
+    marginTop: hp(2),
+  },
+  title: {
+    fontSize: hp(7),
+    fontWeight: "bold",
+    color: "#FFFFFF", // white
+    letterSpacing: 3, // tracking-widest
+  },
+  subtitle: {
+    fontSize: hp(2),
+    fontWeight: "500",
+    color: "#FFFFFF", // white
+    letterSpacing: 3, // tracking-widest
+  },
+});
